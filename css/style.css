@@ -1,0 +1,23 @@
+body {
+    background-color: rgb(205, 219, 10);
+}
+
+h1 {
+    color: black;
+    background-color: gray;
+    padding: 20px;
+    margin: 30px;
+}
+
+body {
+    font-family: Arial;
+}
+
+h1,p {
+    text-align: center;
+}
+
+.butoes {
+    display: flex;
+    justify-content: space-between;
+}
