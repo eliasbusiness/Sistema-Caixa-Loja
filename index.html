@@ -12,21 +12,26 @@
     
     <form>
         <label for="produto">Nome do Produto:</label>
-        <input type="text" name="produto" id="produto" required>
+        <input type="text" name="produto" id="produto">
 
         <label for="valor">Preço do Produto:</label>
-        <input type="number" step="0.01" name="valor" id="valor" required>
+        <input type="number" step="0.01" name="valor" id="valor" >
 
         <label for="quantidade">Quantidades:</label>
-        <input type="number" step="0.01" name="quantidade" id="quantidade" required>
+        <input type="number" step="1" min="1" name="quantidade" id="quantidade" >
 
         <label for="recebimento">Dinheiro Recebido:</label>
-        <input type="number" name="recebimento" id="recebimento" step="0.01" required>
+        <input type="number" name="recebimento" id="recebimento" step="0.01" min="0">
+
+        <label for="remover">Remover Produto</label>
+        <input type="text" name="remover" id="remover">
     </form>
         
     
-    <button  class="butoes" onclick="adicionar()">Adicionar Produto</button>
-    <button class="butoes" onclick="finalizar()">Finalizar Compra  </button>
+    <button type="button" class="butoes" onclick="adicionar()">Adicionar Produto</button>
+    <button type="button" class="butoes" onclick="removerProduto()">Remover Produto</button>
+    <button type="button" class="butoes" onclick="finalizar()">Finalizar Compra  </button>
+    <button type="button" onclick="novaCompra()">Nova Compra</button>
 
     <h3 id="resp1"></h3>
     <h3 id="resp2"></h3>
