@@ -95,16 +95,23 @@ const resp2 = document.getElementById("resp2")
             alert("Informe um valor recebido válido")
             return
         }
+        const percentual = calcularPercentualDesconto()
+        const valorDesconto = subTotal * (percentual / 100)
+        const totalFinal = subTotal - valorDesconto
 
-        if(recebido < subTotal){
+
+        if(recebido < totalFinal){
             alert("Dinheiro insuficiente para finalizar a compra!")
             return
         }
 
-        const troco = recebido - subTotal
+        const troco = recebido - totalFinal
 
         resp2.innerText = `
             SubTotal: ${moedaBR(subTotal)}
+            Desconto: ${percentual}%
+            Valor descontado: ${moedaBR(valorDesconto)}
+            Total Final: ${moedaBR(totalFinal)}
             Recebimento: ${moedaBR(recebido)}
             Troco: ${moedaBR(troco)}
             `
@@ -120,4 +127,21 @@ const resp2 = document.getElementById("resp2")
         resp2.innerText = ""
 
         alert("Caixa pronto para uma nova compra!")
+    }
+
+    function calcularPercentualDesconto(){
+
+        const nomes = produtos.map(item => item.nome.trim().toLowerCase())
+        const produtoDiferentes = new Set(nomes).size
+        let desconto = 0
+
+        if(produtoDiferentes >= 2){
+            desconto = Math.min(45,(produtoDiferentes - 1) * 5)
+        }
+
+        const quantidadeMaiorQueSete = produtos.some(item => item.quantidade > 7)
+        if(quantidadeMaiorQueSete){
+            desconto = Math.max(desconto, 6)
+        }
+        return desconto
     }
