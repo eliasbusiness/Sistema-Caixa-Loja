@@ -1,23 +1,92 @@
+
+/* Estilo geral da página */
 body {
-    background-color: rgb(205, 219, 10);
-}
-
-h1 {
-    color: black;
-    background-color: gray;
-    padding: 20px;
-    margin: 30px;
-}
-
-body {
-    font-family: Arial;
-}
-
-h1,p {
+    background-color: #f1f3f5;
+    font-family: Arial, sans-serif;
     text-align: center;
+    margin: 0;
+    padding: 30px;
+    color: #333;
 }
 
-.butoes {
-    display: flex;
-    justify-content: space-between;
+/* Título */
+h1 {
+    color: #1d3557;
+}
+
+/* Formulário */
+form {
+    background-color: white;
+    max-width: 400px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Textos dos campos */
+label {
+    display: block;
+    text-align: left;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* Campos de entrada */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Botões */
+button {
+    background-color: #1d3557;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Efeito ao passar o mouse */
+button:hover {
+    background-color: #457b9d;
+}
+
+/* Resultados */
+h3 {
+    background-color: white;
+    max-width: 400px;
+    margin: 15px auto;
+    padding: 15px;
+    border-radius: 8px;
+    white-space: pre-line;
+}
+
+
+#resumo {
+    background-color: white;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+#resumo h2 {
+    text-align: center;
+    color: #1d3557;
+}
+
+#resumo h3 {
+    box-shadow: none;
+    padding: 0;
+    line-height: 2;
+    font-size: 16px;
 }

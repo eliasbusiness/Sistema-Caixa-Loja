@@ -10,6 +10,12 @@ const resp2 = document.getElementById("resp2")
 
 
     function adicionar(){
+
+        if (compraFinalizada) {
+        alert("Esta compra já foi finalizada!")
+        return
+    }
+
     const produto = frm.produto.value
     const valor = Number(frm.valor.value)
     const quantidade = Number(frm.quantidade.value)
@@ -30,7 +36,7 @@ const resp2 = document.getElementById("resp2")
     frm.quantidade.value = ""
     }
 
-
+    let compraFinalizada = false
 
     function calcularSubtotal() {
 
@@ -62,8 +68,13 @@ const resp2 = document.getElementById("resp2")
 
     function removerProduto(){
 
+        if (compraFinalizada) {
+            alert("Esta compra já foi finalizada!")
+            return
+        }
+
         const nome = frm.remover.value.trim().toLowerCase()
-       const posicao = produtos.findIndex(item=> item.nome.trim().toLowerCase() === nome)
+        const posicao = produtos.findIndex(item=> item.nome.trim().toLowerCase() === nome)
 
        if(nome == ""){
         alert("Digite o nome do produto!")
@@ -81,7 +92,14 @@ const resp2 = document.getElementById("resp2")
         frm.remover.value = ""
     }
 
+    
+
     function finalizar(){
+
+            if (compraFinalizada) {
+            alert("Esta compra já foi finalizada!")
+            return
+        }
 
         if(produtos.length === 0){
             alert("Adicione, pelo menos 1 produto!")
@@ -108,17 +126,25 @@ const resp2 = document.getElementById("resp2")
         const troco = recebido - totalFinal
 
         resp2.innerText = `
-            SubTotal: ${moedaBR(subTotal)}
-            Desconto: ${percentual}%
+            SubTotal:         ${moedaBR(subTotal)}
+            Desconto:         ${percentual}%
             Valor descontado: ${moedaBR(valorDesconto)}
-            Total Final: ${moedaBR(totalFinal)}
-            Recebimento: ${moedaBR(recebido)}
-            Troco: ${moedaBR(troco)}
+            
+
+            Total Final:      ${moedaBR(totalFinal)}
+            Recebimento:      ${moedaBR(recebido)}
+            Troco:            ${moedaBR(troco)}
             `
+        compraFinalizada = true
         alert("Compra finalizada com sucesso!")
     }
 
+    
+
     function novaCompra(){
+
+        compraFinalizada = false
+    
         produtos.length = 0
 
         frm.reset()
@@ -139,8 +165,8 @@ const resp2 = document.getElementById("resp2")
             desconto = Math.min(45,(produtoDiferentes - 1) * 5)
         }
 
-        const quantidadeMaiorQueSete = produtos.some(item => item.quantidade > 7)
-        if(quantidadeMaiorQueSete){
+        const primeiroProduto = produtos[0]
+        if(primeiroProduto.quantidade > 7){
             desconto = Math.max(desconto, 6)
         }
         return desconto
